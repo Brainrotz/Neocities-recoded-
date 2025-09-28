@@ -1,0 +1,387 @@
+/* Start https://www.cursors-4u.com */ * {cursor: url(https://cur.cursors-4u.net/anime/ani-1/ani199.ani), url(https://cur.cursors-4u.net/anime/ani-1/ani199.png), auto !important;} /* End https://www.cursors-4u.com */
+
+*{
+    font-family: babydoll;
+    box-sizing: border-box;
+}
+body{
+    background-image: url("https://i.pinimg.com/originals/9b/6b/4d/9b6b4dd97a65e67080182eb746656642.gif");
+}
+.music-container {
+  background-color: #f6b8e1;
+  border-radius: 20px;
+  box-shadow: 0 4px 8px rgba(252, 169, 216, 0.6);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 15px 20px;
+  width: 100%;
+  max-width: 1000px;
+  margin: 10px auto;
+  position: relative;
+  z-index: 1000;
+  gap: 20px;
+}
+
+.music-info {
+  flex: 0 0 auto;
+  color: #000;
+  font-size: 1rem;
+  font-weight: bold;
+  text-align: left;
+  white-space: nowrap;
+}
+
+
+.controls-wrapper {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.progress-container {
+  flex: 1;
+  position: relative;
+  height: 6px;
+  background: #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  overflow: hidden;
+}
+
+.progress-wrapper {
+  position: relative;
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+
+.progress-container {
+  width: 100%;
+  height: 6px;
+  background: #ddd;
+  border-radius: 5px;
+  cursor: pointer;
+  overflow: hidden;
+  position: relative;
+}
+
+
+.progress {
+  height: 100%;
+  width: 0%;
+  background: #e57ce5;
+  border-radius: 5px;
+  transition: width 0.1s ease;
+}
+
+
+#progress-icon {
+  width: 24px;
+  height: 24px;
+  position: absolute;
+  bottom: -100%;          
+  left: 0%;
+  transform: translateX(-50%);
+  z-index: 10;
+  transition: left 0.1s ease;
+  pointer-events: none;
+}
+
+.navigation {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  flex-shrink: 0;
+}
+
+.action-btn {
+  background-color: transparent;
+  border: 0;
+  color: #e57ce5;
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: transform 0.2s ease;
+}
+
+.action-btn:hover {
+  transform: scale(1.2);
+}
+
+.action-btn-big {
+  color: #f950e2;
+  font-size: 1.5rem;
+}
+
+
+/* Main Body */
+.mainbody {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  border: 4px solid #f6b8e1;
+  border-radius: 20px;
+  background: #fff url('https://i.imgur.com/1I5Xo9W.png'); /* gingham/heart tile */
+  background-size: 200px auto;
+  width: 95%;
+  max-width: 1000px;
+  margin: 20px auto;
+  padding: 20px;
+  box-shadow: 0 4px 12px rgba(246, 184, 206, 0.6);
+}
+
+#headurr {
+  position: relative;   
+  justify-content: center;
+  align-items: center;
+  width: 100%; 
+  margin-bottom: 20px;
+}
+
+#headimg {
+  max-width: 100%;
+  border-radius: 15px;
+  border: 3px solid #f6b8e1;
+  box-shadow: 0 0 12px #f8d5e6;
+}
+#titlecard {
+  position: absolute;       
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%); 
+  max-width: 50%;           
+  pointer-events: none;     
+}
+#blinkie{ 
+    display: flex; 
+    flex-direction: column;
+    position: relative;
+    border: 3px solid #f6b8e1;
+    border-radius: 10px;
+    background-color: white;
+    overflow: hidden; 
+    width: 100%;
+    z-index: 8;
+}
+.photobanner {
+    position: relative;
+    display: flex; 
+    animation: bannermove 20s linear infinite; 
+    width: calc(100%);
+}
+
+.photobanner img {
+    height: 100%; 
+    width: auto; 
+}
+
+@keyframes bannermove {
+    0% {
+        transform: translateX(0); 
+    }
+    100% {
+        transform: translateX(-100%); 
+    }
+}
+ #blinkie:hover .photobanner {
+    animation-play-state:paused;
+ }
+
+.box-container {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+  margin-top: 20px;
+ 
+}
+
+.box {
+  background: #fff;
+  border: 3px solid #f6b8e1;
+  border-radius: 15px;
+  padding: 15px;
+  box-shadow: 0 4px 8px rgba(252, 169, 169, 0.4);
+  background-image: url(https://i.pinimg.com/736x/6a/1d/4e/6a1d4e3f7d964723f70da5b97c974bf0.jpg);
+}
+
+.box.stats {
+  flex: 1; 
+  background-image: url(https://i.pinimg.com/736x/6a/1d/4e/6a1d4e3f7d964723f70da5b97c974bf0.jpg);
+}
+.box.welcome {
+  flex: 2;
+  text-align:center;
+ 
+}
+.box.nav {
+  flex: 3; 
+}
+
+.box.lastfm{
+ flex: 4; 
+}
+.box.currently {
+  flex: 5;
+}
+.box.updates{
+    flex: 6;
+    height: 300px;
+}
+.box.chat{
+    flex: 7;
+}
+.box.piclog{
+    flex: 8;
+}
+.box h2 {
+  background: #f6b8e1;
+  color: #fff;
+  text-transform: uppercase;
+  font-size: 1.2rem;
+  text-align: center;
+  border-radius: 10px;
+  padding: 6px;
+  margin-top: 0;
+  letter-spacing: 1px;
+  box-shadow: inset 0 -2px 4px rgba(0,0,0,0.2);
+}
+
+.box-container.main {
+  display: flex;
+  gap: 20px;
+  align-items: flex-start;
+  justify-content: space-between;
+}
+
+.column {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+@media (max-width: 800px) {
+  .box-container {
+    flex-direction: column;
+  }
+}
+
+#nav-btn {
+  display: block;
+  background: #f6b8e1;
+  color: #fff;
+  font-weight: bold;
+  border-radius: 10px;
+  text-align: center;
+  text-decoration: none;
+  box-shadow: 0 3px 0 #e57ce5;
+  transition: all 0.2s ease;
+}
+
+#nav-btn:hover {
+  background: #ff8fc5;
+  transform: translateY(-2px);
+  box-shadow: 0 5px 0 #d14fbf;
+}
+
+#statuscafe {
+    padding: .5em;
+    height: 100px;
+    width: 160px;
+    margin: auto;
+    margin-top: 10px;
+    overflow: auto;
+    background-color: white;
+    border: 1px dashed #f6b8e1;
+    border-radius: 10px;
+}
+#statuscafe-username {
+    margin-bottom: .5em;
+    margin-left: .5em;
+    font-size: 14px;
+}
+#statuscafe-content {
+    margin: 0 1em 0.5em 1em;
+}
+
+#containerstatus{
+  border: 3px dotted #f6b8e1;
+  border-radius: 6px;
+  overflow-y: scroll;
+  background-color: white;
+}
+
+.intro{
+  border: 4px dotted #f6b8e1;
+  border-radius: 6px;
+  overflow-y: scroll;
+  text-align: center;
+  background-color: white;
+}
+#songg {
+    position: relative;
+    width: 250px;
+    z-index: 3; 
+}
+#album-art {
+    position: relative;
+    width: 190px; 
+    height: 190px;
+    top: -220px;
+    left: 27px;
+    object-fit: cover; 
+    border-radius: 50px;
+    z-index: 1; 
+    margin-bottom: -180px;
+}
+
+#song-info {
+    position: relative;
+    background:  #f6b8e1;
+    color: rgb(0, 0, 0);
+    font-size: 14px;    
+    top: -10px;
+    border-radius: 5px;
+    text-align: center;
+    white-space: normal;     
+    word-wrap: break-word;     
+    max-width:100%;  
+    z-index: 3; 
+}
+#updatecontainer{
+  border: 4px dotted #f6b8e1;
+  border-radius: 6px;
+  overflow-y: scroll;
+  text-align: center;
+  background-color: white;
+  height: 280px;
+}
+#current{
+  border: 4px dotted #f6b8e1;
+  border-radius: 6px;
+  overflow-y: hidden;
+  text-align: center;
+  background-color: white;
+}
+#chat{
+  border: 4px dotted #f6b8e1;
+  border-radius: 6px;
+  overflow-y: scroll;
+  text-align: center;
+  background-color: white;
+  height: 277px;
+}
+#picture{
+    width: 280px;
+    height: 265px;
+}
+#pic{
+  border: 4px dotted #f6b8e1;
+  border-radius: 6px;
+  text-align: center;
+  background-color: white;
+}

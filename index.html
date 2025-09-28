@@ -1,0 +1,417 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <style>
+@font-face {
+font-family: 'BabyDoll';
+src: url(https://dl.dropbox.com/s/9km22ye44mczizy/BabyDoll.ttf);
+
+}
+</style>
+
+<!--star trail js NOT MINE-->
+  <script type="text/javascript">
+// <![CDATA[
+var colours=new Array('#FDA3CA', '#FDBEA3', '#FFF0C2', '#C9FFC2', '#9EE8FF', '#D89EFF'); // colours of the hearts
+var minisize=16; // smallest size of hearts in pixels
+var maxisize=28; // biggest size of hearts in pixels
+var hearts=66; // maximum number of hearts on screen
+var over_or_under="over"; // set to "over" for hearts to always be on top, or "under" to allow them to float behind other objects
+
+/*****************************
+*JavaScript Love Heart Cursor*
+*  (c)2013+ mf2fm web-design *
+*   http://www.mf2fm.com/rv  *
+*  DON'T EDIT BELOW THIS BOX *
+*****************************/
+var x=ox=400;
+var y=oy=300;
+var swide=800;
+var shigh=600;
+var sleft=sdown=0;
+var herz=new Array();
+var herzx=new Array();
+var herzy=new Array();
+var herzs=new Array();
+var kiss=false;
+
+if (typeof('addRVLoadEvent')!='function') function addRVLoadEvent(funky) {
+  var oldonload=window.onload;
+  if (typeof(oldonload)!='function') window.onload=funky;
+  else window.onload=function() {
+    if (oldonload) oldonload();
+    funky();
+  }
+}
+
+addRVLoadEvent(mwah);
+
+function mwah() { if (document.getElementById) {
+  var i, heart;
+  for (i=0; i<hearts; i++) {
+    heart=createDiv("auto", "auto");
+    heart.style.visibility="hidden";
+	heart.style.zIndex=(over_or_under=="over")?"1001":"0";
+    heart.style.color=colours[i%colours.length];
+	heart.style.pointerEvents="none";
+    if (navigator.appName=="Microsoft Internet Explorer") heart.style.filter="alpha(opacity=75)";
+    else heart.style.opacity=0.75;
+    heart.appendChild(document.createTextNode(String.fromCharCode(9734)));
+    document.body.appendChild(heart);
+    herz[i]=heart;
+	herzy[i]=false;
+  }
+  set_scroll();
+  set_width();
+  herzle();
+}}
+
+function herzle() {
+  var c;
+  if (Math.abs(x-ox)>1 || Math.abs(y-oy)>1) {
+    ox=x;
+    oy=y;
+    for (c=0; c<hearts; c++) if (herzy[c]===false) {
+	  herz[c].firstChild.nodeValue=String.fromCharCode(9734);
+      herz[c].style.left=(herzx[c]=x-minisize/2)+"px";
+      herz[c].style.top=(herzy[c]=y-minisize)+"px";
+      herz[c].style.fontSize=minisize+"px";
+	  herz[c].style.fontWeight='normal';
+      herz[c].style.visibility='visible';
+      herzs[c]=minisize;
+      break;
+    }
+  }
+  for (c=0; c<hearts; c++) if (herzy[c]!==false) blow_me_a_kiss(c);
+  setTimeout("herzle()", 40);
+}
+
+document.onmousedown=pucker;
+document.onmouseup=function(){clearTimeout(kiss);};
+
+function pucker() {
+  ox=-1;
+  oy=-1;
+  kiss=setTimeout('pucker()', 100);
+}
+
+function blow_me_a_kiss(i) {
+  herzy[i]-=herzs[i]/minisize+i%2;
+  herzx[i]+=(i%5-2)/5;
+  if (herzy[i]<sdown-herzs[i] || herzx[i]<sleft-herzs[i] || herzx[i]>sleft+swide-herzs[i]) {
+    herz[i].style.visibility="hidden";
+    herzy[i]=false;
+  }
+  else if (herzs[i]>minisize+2 && Math.random()<.5/hearts) break_my_heart(i);
+  else {
+    if (Math.random()<maxisize/herzy[i] && herzs[i]<maxisize) herz[i].style.fontSize=(++herzs[i])+"px";
+    herz[i].style.top=herzy[i]+"px";
+    herz[i].style.left=herzx[i]+"px";
+  }
+}
+
+function break_my_heart(i) {
+  var t;
+  herz[i].firstChild.nodeValue=String.fromCharCode(9734);
+  herz[i].style.fontWeight='bold';
+  herzy[i]=false;
+  for (t=herzs[i]; t<=maxisize; t++) setTimeout('herz['+i+'].style.fontSize="'+t+'px"', 60*(t-herzs[i]));
+  setTimeout('herz['+i+'].style.visibility="hidden";', 60*(t-herzs[i]));
+}
+
+document.onmousemove=mouse;
+function mouse(e) {
+  if (e) {
+    y=e.pageY;
+    x=e.pageX;
+  }
+  else {
+    set_scroll();
+    y=event.y+sdown;
+    x=event.x+sleft;
+  }
+}
+
+window.onresize=set_width;
+function set_width() {
+  var sw_min=999999;
+  var sh_min=999999;
+  if (document.documentElement && document.documentElement.clientWidth) {
+    if (document.documentElement.clientWidth>0) sw_min=document.documentElement.clientWidth;
+    if (document.documentElement.clientHeight>0) sh_min=document.documentElement.clientHeight;
+  }
+  if (typeof(self.innerWidth)=='number' && self.innerWidth) {
+    if (self.innerWidth>0 && self.innerWidth<sw_min) sw_min=self.innerWidth;
+    if (self.innerHeight>0 && self.innerHeight<sh_min) sh_min=self.innerHeight;
+  }
+  if (document.body.clientWidth) {
+    if (document.body.clientWidth>0 && document.body.clientWidth<sw_min) sw_min=document.body.clientWidth;
+    if (document.body.clientHeight>0 && document.body.clientHeight<sh_min) sh_min=document.body.clientHeight;
+  }
+  if (sw_min==999999 || sh_min==999999) {
+    sw_min=800;
+    sh_min=600;
+  }
+  swide=sw_min;
+  shigh=sh_min;
+}
+
+window.onscroll=set_scroll;
+function set_scroll() {
+  if (typeof(self.pageYOffset)=='number') {
+    sdown=self.pageYOffset;
+    sleft=self.pageXOffset;
+  }
+  else if (document.body && (document.body.scrollTop || document.body.scrollLeft)) {
+    sdown=document.body.scrollTop;
+    sleft=document.body.scrollLeft;
+  }
+  else if (document.documentElement && (document.documentElement.scrollTop || document.documentElement.scrollLeft)) {
+    sleft=document.documentElement.scrollLeft;
+    sdown=document.documentElement.scrollTop;
+  }
+  else {
+    sdown=0;
+    sleft=0;
+  }
+}
+
+function createDiv(height, width) {
+  var div=document.createElement("div");
+  div.style.position="absolute";
+  div.style.height=height;
+  div.style.width=width;
+  div.style.overflow="hidden";
+  div.style.backgroundColor="transparent";
+  return (div);
+}
+// ]]>
+</script>
+          
+ <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.10.2/css/all.min.css"/>
+ <link rel="icon" type="image/x-icon" href="https://pixels.crd.co/assets/images/gallery09/1e019981.gif?v=dd736185"><link rel="stylesheet" href="style.css">
+    <title>Brainrotzzz Neocities</title>
+</head>
+<body>
+
+    <!--My muisc player-->
+<div class="music-container" id="music-container">
+
+  <div class="music-info">
+    <h4 id="title">Color Your Night</h4>
+  </div>
+  <div class="progress-wrapper">
+
+  <img 
+    src="https://i.postimg.cc/bJyftGq4/2-E2-BD364-22-F4-4-B67-B6-F1-AA357-FAE2211.gif" 
+    alt="progress-indicator" 
+    id="progress-icon">
+
+  <div class="progress-container" id="progress-container">
+    <div class="progress" id="progress"></div>
+  </div>
+</div>
+    <div class="navigation">
+      <button id="prev" class="action-btn"><i class="fas fa-backward"></i></button>
+      <button id="play" class="action-btn action-btn-big"><i class="fas fa-play"></i></button>
+      <button id="next" class="action-btn"><i class="fas fa-forward"></i></button>
+    </div>
+  </div>
+
+  <audio src="music/A Way of Life.mp3" id="audio"></audio>
+</div>
+
+
+  <div class="mainbody">
+    <div id="headurr">
+      <img src="images/headurr3.png" id="headimg" alt="Header">
+      <img src="images/title.png" id="titlecard" alt="Title">
+    </div>
+<div id="blinkie">
+        <div class="photobanner">
+          <img src="https://adriansblinkiecollection.neocities.org/g119.gif">
+          <img src="https://supplies.ju.mp/assets/images/gallery07/69172d4f_original.gif?v=1c1ba870">
+          <img src="https://adriansblinkiecollection.neocities.org/g120.gif">
+          <img src="https://64.media.tumblr.com/3d879ac837d43cc3b61e7f4475d6444b/tumblr_inline_pna9l7eVIf1vsc6si_250.gifv">
+          <img src="images/loonablinkie.gif">
+          <img src="images/yvesblinkie.gif"> 
+          <img src="https://gifcity.carrd.co/assets/images/gallery22/d937fdee.gif?v=3678b499">
+          <img src="https://gifcity.carrd.co/assets/images/gallery22/f44776cf.gif?v=3678b499">
+          <img src="https://biscuit.crd.co/assets/images/gallery77/61f54b87.gif?v=cc1c6dfa">
+          <img src="https://pix.crd.co/assets/images/gallery09/c26b14f7_original.gif?v=95dd3781">
+          <img src="https://64.media.tumblr.com/74066abe8c38795cb5ea742c738ff61b/cc58ac932e069730-8d/s250x400/5a1a50c969e29315b3bfc19e28bba5db27d83117.gifv">
+          <img src="https://64.media.tumblr.com/f58fb8920e10f089510ea478102e76af/df1e2cfa91e2b56e-1b/s250x400/d5b1e96df1b4abd50748bf296e0cd076335ca041.gifv">
+          <img src="https://64.media.tumblr.com/6d75dc19a19c83a0980e2b5706fa4b80/f225057476530aff-ad/s250x400/5f377d1f4884419dd7d0364934edc07261bb886a.gifv">
+          <!--duplicate for smoothe loop!-->
+          <img src="https://adriansblinkiecollection.neocities.org/g119.gif">
+          <img src="https://supplies.ju.mp/assets/images/gallery07/69172d4f_original.gif?v=1c1ba870">
+          <img src="https://adriansblinkiecollection.neocities.org/g120.gif">
+          <img src="https://64.media.tumblr.com/3d879ac837d43cc3b61e7f4475d6444b/tumblr_inline_pna9l7eVIf1vsc6si_250.gifv">
+          <img src="images/loonablinkie.gif">
+          <img src="images/yvesblinkie.gif"> 
+          <img src="https://gifcity.carrd.co/assets/images/gallery22/d937fdee.gif?v=3678b499">
+          <img src="https://gifcity.carrd.co/assets/images/gallery22/f44776cf.gif?v=3678b499">
+          <img src="https://biscuit.crd.co/assets/images/gallery77/61f54b87.gif?v=cc1c6dfa">
+          <img src="https://pix.crd.co/assets/images/gallery09/c26b14f7_original.gif?v=95dd3781">
+          <img src="https://64.media.tumblr.com/74066abe8c38795cb5ea742c738ff61b/cc58ac932e069730-8d/s250x400/5a1a50c969e29315b3bfc19e28bba5db27d83117.gifv">
+          <img src="https://64.media.tumblr.com/f58fb8920e10f089510ea478102e76af/df1e2cfa91e2b56e-1b/s250x400/d5b1e96df1b4abd50748bf296e0cd076335ca041.gifv">
+          <img src="https://64.media.tumblr.com/6d75dc19a19c83a0980e2b5706fa4b80/f225057476530aff-ad/s250x400/5f377d1f4884419dd7d0364934edc07261bb886a.gifv">
+
+        </div>
+      </div>
+
+<div class="box-container main">
+  <!-- Left Column -->
+  <div class="column">
+    <div class="box stats">
+      <h2>Status</h2>
+      <a href="https://www.imood.com/users/Brainrotz">
+        <img src="https://moods.imood.com/display/uname-Brainrotz/bg-#f6b8c/imood.gif" 
+             alt="The current mood of Brainrotz at www.imood.com" 
+             border="0" 
+             id="imood">
+      </a>
+      
+      <div id="containerstatus">
+        <div id="statuscafe-username"></div>
+        <div id="statuscafe-content"></div>
+      </div>
+    </div>
+    <script src="https://status.cafe/current-status.js?name=brainrotz" defer></script>
+
+    <div class="box lastfm">
+      <h2>Last FM</h2>
+       <img src="images/song.png" id="songg"> 
+        <img id="album-art" style="display: none;"> 
+        <div id="song-info">Loading...</div>  
+    <script>
+   let user = 'brainrottt'; 
+   let url = 'https://lastfm-last-played.biancarosa.com.br/' + user + '/latest-song';
+
+function updateSongInfo() {
+    fetch(url)
+        .then(response => response.json())
+        .then(json => {
+            let track = json.track;
+            let songInfo = `Last listened to: ${track.name} - ${track.artist['#text']}`;
+            let albumArt = track.image[3]['#text']; // High-quality album art URL
+
+            let albumArtElement = document.getElementById('album-art');
+            let songInfoElement = document.getElementById('song-info');
+
+            songInfoElement.innerText = songInfo; // Update text
+
+            // Check if album art is available
+            if (albumArt) {
+                albumArtElement.src = albumArt;
+                albumArtElement.style.display = 'block'; 
+            } else {
+                albumArtElement.style.display = 'none'; 
+            }
+        })
+        .catch(error => {
+            document.getElementById('song-info').innerText = 'Error loading song';
+            console.error('Error fetching song:', error);
+        });
+}
+
+updateSongInfo();
+
+setInterval(updateSongInfo, 20000);
+  </script>
+    </div>
+ 
+    <div class="box updates">
+      <h2>Updates</h2>
+      <div id="updatecontainer">
+        <script>
+  const sheetURL = 'https://docs.google.com/spreadsheets/d/e/2PACX-1vTxc7Hy5KvgK4E_PqggdUuV_1qON9T9hWycLYBnCrbzhDo8jVjCVfOtaNbMzrrmVESHyl_k-hTDd2Pd/pub?output=csv';
+
+  async function loadUpdates() {
+    try {
+      const response = await fetch(sheetURL);
+      const csvText = await response.text();
+
+      const rows = csvText.split('\n').map(row => row.split(',')); // split CSV
+      const container = document.getElementById('updatecontainer');
+      container.innerHTML = ''; // clear existing content
+
+      rows.forEach(row => {
+        const date = row[0]?.trim();
+        const update = row[1]?.trim();
+        if (date && update) {
+          const div = document.createElement('div');
+          div.innerHTML = `<strong>${date}</strong><br>${update}<hr>`; // add HR for separation
+          container.appendChild(div);
+        }
+      });
+    } catch (error) {
+      console.error('Error fetching updates:', error);
+    }
+  }
+
+  loadUpdates();
+</script>
+
+      </div>
+    </div>
+</div>
+
+  <!-- Center Column -->
+  <div class="column">
+    <div class="box welcome">
+      <h2>Welcome</h2>
+      <p class="intro">This Website is a passion project i aim to update in my free time!<br><br>
+      Best viewed on a Laptop screen (40 cm x 29 cm)<br>
+      More information on <a href="about.html">About</a>✮<br><!-- FC2 Counter Starts here --> <script language="javascript" type="text/javascript" src="//counter1.fc2.com/counter.php?id=40566788&main=1"></script><noscript><img src="//counter1.fc2.com/counter_img.php?id=40566788&main=1" /></noscript> <!-- FC2 Counter Ends here --></p></p>
+    </div>
+
+    <div class="box currently">
+      <h2>Currently:</h2>
+       <div id="current">
+      <p><b>Playing:</b><br>Final Fanatasy 7 Rebirth,<Br>Oblivion Remastered,<br>Cyberpunk 2077</p>
+      <p><b>Reading:</b><br>Run wild (book 2) - Saye</p>
+      <P><b>Watching:</b><br>Gen V</P>
+    </div>
+  </div>
+
+  <div class="box chat">
+    <h2>Chatbox</h2>
+    <div id="chat">
+          <iframe src="https://www5.cbox.ws/box/?boxid=955543&boxtag=bPfRJa" width="250vw" height="320vw" id="cb" allowtransparency="yes" allow="autoplay" frameborder="0" marginheight="0" marginwidth="0" scrolling="auto"></iframe>	
+  </div>
+  </div>
+  </div>
+
+
+    <!-- Right Column -->
+  <div class="column">
+    <div class="box nav">
+    <h2>Navigation</h2>
+    <a href="about.html" class="hvr-float" id="nav-btn"><img src="https://files.catbox.moe/wiuhsk.webp"> About</a><br>
+    <a href="blog.html" class="hvr-float" id="nav-btn"><img src="https://files.catbox.moe/tpnqw3.gif"> Blog</a><br>
+    <a href="music.html" class="hvr-float" id="nav-btn"><img src="https://files.catbox.moe/n0g3pg.gif"> Music</a><br>
+    <a href="images.html" class="hvr-float" id="nav-btn"><img src="https://files.catbox.moe/9q3vpm.gif"> Junk</a><br>
+    <a href="resources.html" class="hvr-float" id="nav-btn"><img src="https://files.catbox.moe/pyl98i.gif"> Resources</a><br>
+    <a href="dressup.html" class="hvr-float" id="nav-btn"><img src="https://i.postimg.cc/8PLRcwzK/IMG-8601.gif"> Dress-up Game</a><br>
+    <a href="portfolio.html" class="hvr-float" id="nav-btn"><img src="https://64.media.tumblr.com/30e91db4c509b5a5d8793c9b8b047cc8/657c0e494ff6cc23-2b/s75x75_c1/e8162aadb33aa1e968e68c861fbe26e2acf15267.gif">Portfolio</a><br>
+    <a href="" class="hvr-float" id="nav-btn"><img src="https://files.catbox.moe/ciivkc.gif"> Gaming</a><br>
+    <a href="" class="hvr-float" id="nav-btn"><img src="https://64.media.tumblr.com/e5c9f664a50d70e7b8eb221e3f6b9c5f/258711b28265f677-64/s75x75_c1/a7451e18da3c34098f2e9a806c8c8509d4077c70.gif"> Art</a><br>
+    <a href="photobooth.html" class="hvr-float" id="nav-btn"><img src="https://pixels.crd.co/assets/images/gallery75/310a1db6.gif?v=1987e5e0"> Photobooth</a><br>
+    <a href="" class="hvr-float" id="nav-btn"><img src="https://i.postimg.cc/j5vVRsYK/B1-CA1-D46-CE3-C-425-B-803-B-833020-EBB13-E.gif"> Sitemap</a><br>
+    <a href="https://braintozzz.atabook.org/" class="hvr-float" id="nav-btn"><img src="https://i.postimg.cc/kMhD7Cc7/D4-B3-FBB6-D1-B5-4-C00-88-CE-998-F18026-DE2.gif"> Guestbook</a>
+  </div>
+
+<div class="box piclog">
+    <h2>Piclog</h2>
+    <div id="pic">
+        <a href="https://piclog.blue/profile.php?id=1069"><img src="https://piclog.blue/latest.php?id=1069" id="picture"></a>
+    </div>
+</div>
+</div>
+
+    <script src="script.js"></script>
+</body>
+</html>
